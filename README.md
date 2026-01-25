@@ -28,15 +28,18 @@ neuroTune is a real-time audio analysis system inspired by neuroscience, designe
 
 ### 3. Predictive Surprise Module (Fast)
 - Online probabilistic model (Markov chain or rolling n-gram)
-- Computes:  
+- For each new audio event, the system maintains a rolling window of recent features (e.g., pitch classes or intervals) and builds a statistical model of observed transitions. The probability P(event | context) is computed as the likelihood of the current event given the recent context, based on observed frequencies in the window. For example, if the sequence G→E→D is often followed by C, then P(C|G,E,D) will be high. If a rare or novel event occurs, P(event | context) is low.
+- Computes:
   Surprise(t) = –log P(event | context)
+This means that rare or unexpected events (low probability) yield high surprise, while common events yield low surprise. This approach is inspired by predictive coding in neuroscience, where the brain constantly updates its predictions based on recent sensory input.
 - Runs at audio-rate or downsampled (~10 Hz)
 
 ### 4. Cognitive Load Module (Slow)
-- Consumes rolling window of surprise, entropy, and event density
-- Computes:  
+- Consumes a rolling window of surprise values, entropy, and event density.
+- Computes:
   Load(t) = w₁ × mean_surprise + w₂ × entropy + w₃ × density
-- Updates at ~1–2 Hz
+Here, mean_surprise is the average surprise over a recent window, entropy measures the unpredictability or diversity of events, and density reflects the rate of events. The weights (w₁, w₂, w₃) allow tuning the influence of each factor. This computational load is analogous to the brain's working memory load or the cumulative prediction error, reflecting the resources required to maintain and update predictions over time.
+Updates at ~1–2 Hz
 
 ### 5. Outputs (“Brain Dashboard”)
 - Live plots:  
