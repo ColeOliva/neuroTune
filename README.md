@@ -38,7 +38,20 @@ This means that rare or unexpected events (low probability) yield high surprise,
 - Consumes a rolling window of surprise values, entropy, and event density.
 - Computes:
   Load(t) = w₁ × mean_surprise + w₂ × entropy + w₃ × density
-Here, mean_surprise is the average surprise over a recent window, entropy measures the unpredictability or diversity of events, and density reflects the rate of events. The weights (w₁, w₂, w₃) allow tuning the influence of each factor. This computational load is analogous to the brain's working memory load or the cumulative prediction error, reflecting the resources required to maintain and update predictions over time.
+
+**Component details:**
+- **mean_surprise:** Average surprisal over a recent window.
+- **entropy:** Measures unpredictability in the sequence of events (e.g., pitch classes or intervals). For a uniform distribution over 12 pitch classes, entropy is maximal: H = log₂(12) ≈ 3.58 bits. In typical music, entropy is lower (often 1.5–3.0 bits), depending on repetitiveness and tonal focus.
+- **density:** The rate of detected events (e.g., note onsets) per second. In music, density might range from 1–10 events/sec (e.g., slow ballad vs. fast passage).
+- **weights (w₁, w₂, w₃):** Tunable parameters to balance the influence of each factor. A reasonable starting point is equal weighting: w₁ = w₂ = w₃ = 1. For more sensitivity to surprise, you might use w₁ = 2, w₂ = 1, w₃ = 1. The best weights depend on your application and can be tuned empirically.
+
+**Example calculation:**
+If mean_surprise = 2.0, entropy = 2.5, density = 4.0, and all weights are 1:
+Load(t) = 1 × 2.0 + 1 × 2.5 + 1 × 4.0 = 8.5
+
+**Interpreting Load(t):**
+The final load value is a scalar that reflects the overall cognitive demand or processing complexity at a given moment. Higher values indicate periods of greater unpredictability, event density, or surprise—suggesting increased working memory or processing load, similar to how the brain might experience more effortful listening or attention. Lower values indicate more predictable, sparse, or less surprising input, corresponding to lower cognitive demand.
+
 Updates at ~1–2 Hz
 
 ### 5. Outputs (“Brain Dashboard”)
