@@ -15,6 +15,31 @@ neuroTune is a real-time audio analysis system inspired by neuroscience, designe
 > See: Friston (2005), "A theory of cortical responses"; Baddeley (2012), "Working memory: theories, models, and controversies".
 
 ## System Architecture
+## Project Structure
+
+```
+neuroTune/
+├── README.md
+├── requirements.txt
+├── neurotune/
+│   ├── audio_ingest.py         # Audio input and frame handling
+│   ├── feature_extraction.py   # Feature extraction (spectral, chroma, etc.)
+│   ├── surprise.py             # Predictive surprise model
+│   ├── cognitive_load.py       # Cognitive load computation
+│   ├── dashboard.py            # Visualization and outputs
+│   └── utils.py                # Shared utilities
+├── tests/                      # Unit tests for each module
+└── examples/                   # Example scripts and demos
+```
+
+- `audio_ingest.py`: Handles real-time audio input and framing.
+- `feature_extraction.py`: Extracts low- and mid-level features per frame.
+- `surprise.py`: Implements the predictive surprise model.
+- `cognitive_load.py`: Computes cognitive load from features and surprise.
+- `dashboard.py`: Visualizes live outputs and metrics.
+- `utils.py`: Shared helper functions.
+- `tests/`: Contains unit tests for all modules.
+- `examples/`: Example scripts to demonstrate the pipeline.
 
 ### 1. Audio Ingestion (Shared)
 - Supports ALSA / JACK (Pi-friendly)
