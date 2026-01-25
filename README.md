@@ -29,17 +29,13 @@ neuroTune is a real-time audio analysis system inspired by neuroscience, designe
 ### 3. Predictive Surprise Module (Fast)
 - Online probabilistic model (Markov chain or rolling n-gram)
 - Computes:  
-  $$
-  \text{Surprise}(t) = -\log P(\text{event} \mid \text{context})
-  $$
+  Surprise(t) = –log P(event | context)
 - Runs at audio-rate or downsampled (~10 Hz)
 
 ### 4. Cognitive Load Module (Slow)
 - Consumes rolling window of surprise, entropy, and event density
 - Computes:  
-  $$
-  \text{Load}(t) = w_1 \cdot \text{mean\_surprise} + w_2 \cdot \text{entropy} + w_3 \cdot \text{density}
-  $$
+  Load(t) = w₁ × mean_surprise + w₂ × entropy + w₃ × density
 - Updates at ~1–2 Hz
 
 ### 5. Outputs (“Brain Dashboard”)
