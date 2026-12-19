@@ -1,5 +1,7 @@
 # neuroTune
 
+> **Status: Design Proposal / Work in Progress.** This repository currently contains the conceptual architecture and mathematical specification only; the implementation described below has not been written yet.
+
 **Hierarchical Brain-Inspired Audio Analysis**
 
 ## Overview
